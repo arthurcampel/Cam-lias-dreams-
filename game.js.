@@ -1,34 +1,46 @@
-// =================================
+// ======================================
 // CAMELLIA DREAMS
-// Sistema principal do jogo
-// =================================
+// SISTEMA PRINCIPAL
+// ======================================
 
-const startScreen = document.getElementById("start-screen");
-const characterScreen = document.getElementById("character-screen");
-const worldScreen = document.getElementById("world-screen");
+const $ = (id) => document.getElementById(id);
 
-const newGameButton = document.getElementById("new-game");
-const continueButton = document.getElementById("continue-game");
-const startAdventureButton = document.getElementById("start-adventure");
+const startScreen = $("start-screen");
+const characterScreen = $("character-screen");
+const worldScreen = $("world-screen");
 
-const characterPreview = document.getElementById("character-preview");
-const playerNameDisplay = document.getElementById("player-name");
-const moneyDisplay = document.getElementById("money");
+const playerElement = $("player");
+const worldElement = $("world");
+
+// ======================================
+// DADOS DO JOGADOR
+// ======================================
 
 let player = {
     name: "",
+    character: "",
     x: 1200,
     y: 900,
     speed: 4,
+
     money: 7000,
-    direction: "down"
+    happiness: 100,
+    energy: 100,
+
+    day: 1,
+    hour: 9,
+    minute: 30,
+
+    season: "Primavera",
+    weather: "Ensolarado"
 };
 
 let selectedCharacter = null;
+let gameStarted = false;
 
-// =================================
-// TELAS
-// =================================
+// ======================================
+// CONTROLE DE TELAS
+// ======================================
 
 function showScreen(screen) {
     startScreen.classList.add("hidden");
@@ -38,69 +50,120 @@ function showScreen(screen) {
     screen.classList.remove("hidden");
 }
 
-// =================================
+// ======================================
 // NOVO JOGO
-// =================================
+// ======================================
 
-newGameButton.addEventListener("click", () => {
+$("new-game").addEventListener("click", () => {
     selectedCharacter = null;
+
+    $("character-preview").innerHTML = "";
+
     showScreen(characterScreen);
 });
 
-// =================================
-// SELEÇÃO DE PERSONAGEM
-// =================================
+// ======================================
+// ESCOLHA DO PERSONAGEM
+// ======================================
 
 document.querySelectorAll("[data-character]").forEach(button => {
+
     button.addEventListener("click", () => {
+
         selectedCharacter = button.dataset.character;
 
-        characterPreview.innerHTML = `
-            <div style="
-                font-size: 70px;
-                text-align: center;
-                margin-top: 45px;
-            ">${selectedCharacter === "Ana" ? "👧" : "👦"}</div>
+        $("character-preview").innerHTML =
+            selectedCharacter === "Ana" ? "👧 Ana" : "👦 Arthur";
 
-            <p style="text-align:center;font-weight:bold;">
-                ${selectedCharacter}
-            </p>
-        `;
     });
+
 });
 
-// =================================
-// COMEÇAR A AVENTURA
-// =================================
+// ======================================
+// INICIAR A AVENTURA
+// ======================================
 
-startAdventureButton.addEventListener("click", () => {
+$("start-adventure").addEventListener("click", () => {
+
     if (!selectedCharacter) {
-        alert("Escolha seu personagem primeiro!");
+        alert("Escolha um personagem!");
         return;
     }
 
-    player.name = selectedCharacter;
+    player = {
+        name: selectedCharacter,
+        character: selectedCharacter,
+        x: 1200,
+        y: 900,
+        speed: 4,
+        money: 7000,
+        happiness: 100,
+        energy: 100,
+        day: 1,
+        hour: 9,
+        minute: 30,
+        season: "Primavera",
+        weather: "Ensolarado"
+    };
 
-    startWorld();
+    startGame();
+
 });
 
-// =================================
-// MUNDO DO JOGO
-// =================================
+// ======================================
+// INICIAR JOGO
+// ======================================
 
-function startWorld() {
-    playerNameDisplay.textContent = player.name;
-    moneyDisplay.textContent = "M$ " + player.money.toLocaleString("pt-BR");
+function startGame() {
+
+    gameStarted = true;
 
     showScreen(worldScreen);
 
-    saveGame();
+    updateHUD();
     updatePlayer();
+
+    saveGame();
+
 }
 
-// =================================
+// ======================================
+// HUD
+// ======================================
+
+function updateHUD() {
+
+    $("player-name").textContent = player.name;
+
+    $("money").textContent =
+        "M$ " + player.money.toLocaleString("pt-BR");
+
+    $("happiness-bar").style.width =
+        player.happiness + "%";
+
+    $("energy-bar").style.width =
+        player.energy + "%";
+
+    $("game-date").textContent =
+        `Dia ${player.day} · ${player.season}`;
+
+    $("game-clock").textContent =
+        `${String(player.hour).padStart(2, "0")}:${String(player.minute).padStart(2, "0")}`;
+
+    $("weather-text").textContent = player.weather;
+
+    $("weather-icon").textContent =
+        player.weather === "Ensolarado" ? "☀️" :
+        player.weather === "Chuvoso" ? "🌧️" : "☁️";
+
+    $("profile-avatar").textContent =
+        player.character === "Ana" ? "👧" : "👦";
+
+}
+
+// ======================================
 // MOVIMENTAÇÃO
-// =================================
+// ======================================
 
 const movement = {
     up: false,
@@ -109,7 +172,51 @@ const movement = {
     right: false
 };
 
+function movePlayer() {
+
+    if (!gameStarted) return;
+
+    let dx = 0;
+    let dy = 0;
+
+    if (movement.up) dy--;
+    if (movement.down) dy++;
+    if (movement.left) dx--;
+    if (movement.right) dx++;
+
+    if (dx !== 0 || dy !== 0) {
+
+        const length = Math.sqrt(dx * dx + dy * dy);
+
+        player.x += (dx / length) * player.speed;
+        player.y += (dy / length) * player.speed;
+
+        player.x = Math.max(0, Math.min(2400, player.x));
+        player.y = Math.max(0, Math.min(1800, player.y));
+
+    }
+
+    updatePlayer();
+
+}
+
+// ======================================
+// ATUALIZAR POSIÇÃO
+// ======================================
+
+function updatePlayer() {
+
+    playerElement.style.left = "50%";
+    playerElement.style.top = "50%";
+
+}
+
+// ======================================
+// BOTÕES DE MOVIMENTAÇÃO
+// ======================================
+
 document.querySelectorAll("[data-direction]").forEach(button => {
+
     const direction = button.dataset.direction;
 
     button.addEventListener("pointerdown", event => {
@@ -117,140 +224,213 @@ document.querySelectorAll("[data-direction]").forEach(button => {
         movement[direction] = true;
     });
 
-    button.addEventListener("pointerup", () => {
-        movement[direction] = false;
-    });
-
-    button.addEventListener("pointerleave", () => {
-        movement[direction] = false;
-    });
-
-    button.addEventListener("pointercancel", () => {
-        movement[direction] = false;
-    });
 });
 
-// =================================
+window.addEventListener("pointerup", () => {
+
+    Object.keys(movement).forEach(direction => {
+        movement[direction] = false;
+    });
+
+});
+
+window.addEventListener("pointercancel", () => {
+
+    Object.keys(movement).forEach(direction => {
+        movement[direction] = false;
+    });
+
+});
+
+// ======================================
 // TECLADO
-// =================================
+// ======================================
+
+const keys = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    w: "up",
+    s: "down",
+    a: "left",
+    d: "right"
+};
 
 document.addEventListener("keydown", event => {
-    const keys = {
-        ArrowUp: "up",
-        ArrowDown: "down",
-        ArrowLeft: "left",
-        ArrowRight: "right",
-        w: "up",
-        s: "down",
-        a: "left",
-        d: "right"
-    };
 
     const direction = keys[event.key];
 
-    if (direction) {
+    if (direction && gameStarted) {
         movement[direction] = true;
+        event.preventDefault();
     }
+
 });
 
 document.addEventListener("keyup", event => {
-    const keys = {
-        ArrowUp: "up",
-        ArrowDown: "down",
-        ArrowLeft: "left",
-        ArrowRight: "right",
-        w: "up",
-        s: "down",
-        a: "left",
-        d: "right"
-    };
 
     const direction = keys[event.key];
 
     if (direction) {
         movement[direction] = false;
     }
+
 });
 
-// =================================
-// JOGADOR E CÂMERA
-// =================================
+// ======================================
+// RELÓGIO DO JOGO
+// ======================================
 
-const playerElement = document.getElementById("player");
-const worldElement = document.getElementById("world");
+function advanceTime() {
 
-function updatePlayer() {
-    if (movement.up) {
-        player.y -= player.speed;
-        player.direction = "up";
+    if (!gameStarted) return;
+
+    player.minute += 1;
+
+    if (player.minute >= 60) {
+        player.minute = 0;
+        player.hour++;
     }
 
-    if (movement.down) {
-        player.y += player.speed;
-        player.direction = "down";
+    if (player.hour >= 24) {
+        player.hour = 0;
+        player.day++;
     }
 
-    if (movement.left) {
-        player.x -= player.speed;
-        player.direction = "left";
-    }
+    updateHUD();
 
-    if (movement.right) {
-        player.x += player.speed;
-        player.direction = "right";
-    }
-
-    // Limites provisórios do mundo
-    player.x = Math.max(0, Math.min(2400, player.x));
-    player.y = Math.max(0, Math.min(1800, player.y));
-
-    // Câmera acompanha o jogador
-    worldElement.style.backgroundPosition = `
-        ${worldElement.clientWidth / 2 - player.x}px
-        ${worldElement.clientHeight / 2 - player.y}px
-    `;
-
-    playerElement.style.left = "50%";
-    playerElement.style.top = "50%";
 }
 
-function gameLoop() {
-    if (!worldScreen.classList.contains("hidden")) {
-        updatePlayer();
-    }
+// Um minuto do jogo a cada 5 segundos reais
+setInterval(advanceTime, 5000);
 
-    requestAnimationFrame(gameLoop);
+// ======================================
+// FELICIDADE E ENERGIA
+// ======================================
+
+function changeHappiness(amount) {
+
+    player.happiness = Math.max(
+        0,
+        Math.min(100, player.happiness + amount)
+    );
+
+    updateHUD();
+
 }
 
-gameLoop();
+function changeEnergy(amount) {
 
-// =================================
-// SALVAMENTO
-// =================================
+    player.energy = Math.max(
+        0,
+        Math.min(100, player.energy + amount)
+    );
+
+    updateHUD();
+
+}
+
+// ======================================
+// MENUS
+// ======================================
+
+document.querySelectorAll("[data-menu]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const menu = button.dataset.menu;
+
+        alert("Menu " + menu + " será desenvolvido em uma próxima etapa!");
+
+    });
+
+});
+
+$("open-map").addEventListener("click", () => {
+
+    alert("O mapa será implementado em uma próxima etapa!");
+
+});
+
+// ======================================
+// SALVAR JOGO
+// ======================================
 
 function saveGame() {
-    localStorage.setItem("camelliaDreamsSave", JSON.stringify(player));
+
+    localStorage.setItem(
+        "camelliaDreamsSave",
+        JSON.stringify(player)
+    );
+
 }
 
+// ======================================
+// CARREGAR JOGO
+// ======================================
+
 function loadGame() {
-    const saved = localStorage.getItem("camelliaDreamsSave");
+
+    const saved = localStorage.getItem(
+        "camelliaDreamsSave"
+    );
 
     if (!saved) {
         alert("Nenhum jogo salvo encontrado!");
         return;
     }
 
-    player = JSON.parse(saved);
-    selectedCharacter = player.name;
+    try {
 
-    startWorld();
+        const loadedPlayer = JSON.parse(saved);
+
+        if (
+            !loadedPlayer ||
+            typeof loadedPlayer.name !== "string" ||
+            typeof loadedPlayer.money !== "number"
+        ) {
+            throw new Error("Save inválido");
+        }
+
+        player = { ...player, ...loadedPlayer };
+
+        startGame();
+
+    } catch (error) {
+
+        alert("Não foi possível carregar o jogo salvo.");
+
+    }
+
 }
 
-continueButton.addEventListener("click", loadGame);
+$("continue-game").addEventListener("click", loadGame);
 
-// Salvar periodicamente
+// ======================================
+// SALVAMENTO AUTOMÁTICO
+// ======================================
+
 setInterval(() => {
-    if (!worldScreen.classList.contains("hidden")) {
+
+    if (gameStarted) {
         saveGame();
     }
-}, 5000);
+
+}, 10000);
+
+// ======================================
+// LOOP PRINCIPAL
+// ======================================
+
+function gameLoop() {
+
+    if (gameStarted) {
+        movePlayer();
+    }
+
+    requestAnimationFrame(gameLoop);
+
+}
+
+gameLoop();
