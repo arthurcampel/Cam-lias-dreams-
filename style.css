@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eee6f5;
+    color: #493c55;
+    overflow: hidden;
+}
+
+#game {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    width: 100%;
+    max-width: 900px;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#start-screen {
+    background: linear-gradient(145deg, #f9e8f2, #dcd0f2);
+    text-align: center;
+}
+
+#start-screen h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    color: #805b91;
+    margin-bottom: 10px;
+}
+
+#start-screen p {
+    color: #806e8d;
+    font-size: 17px;
+}
+
+button {
+    border: none;
+    border-radius: 15px;
+    padding: 14px 28px;
+    background: #a98abd;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    background: #9270aa;
+}
+
+#character-screen {
+    background: #f6edf8;
+}
+
+#character-screen h2 {
+    color: #805b91;
+    font-size: 27px;
+}
+
+.character-options {
+    display: flex;
+    gap: 15px;
+}
+
+#character-preview {
+    width: 180px;
+    height: 220px;
+    border-radius: 25px;
+    background: #e8d9f0;
+    border: 3px solid #c5a8d8;
+}
+
+#world-screen {
+    justify-content: flex-start;
+    padding: 0;
+    background: #d9e8d2;
+}
+
+#world-screen header {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #f8eff9;
+    color: #765687;
+    font-weight: bold;
+}
+
+#world {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+    background: #a9c99c;
+}
+
+#player {
+    position: absolute;
+    width: 42px;
+    height: 58px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 18px 18px 12px 12px;
+    background: #765687;
+    border: 3px solid #fff;
+    z-index: 2;
+}
+
+#controls {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: #f8eff9;
+}
+
+#controls div {
+    display: flex;
+    gap: 8px;
+}
+
+#controls button {
+    width: 55px;
+    height: 48px;
+    padding: 0;
+    font-size: 22px;
+}
