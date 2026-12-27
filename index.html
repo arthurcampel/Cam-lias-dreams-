@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#eee6f5">
+
+    <title>Camellia Dreams</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="game">
+
+    <!-- TELA INICIAL -->
+    <section id="start-screen">
+
+        <h1>Camellia Dreams</h1>
+
+        <p>Um mundo novo espera por você.</p>
+
+        <button id="new-game">
+            Novo Jogo
+        </button>
+
+        <button id="continue-game">
+            Continuar
+        </button>
+
+    </section>
+
+
+    <!-- ESCOLHA DE PERSONAGEM -->
+    <section id="character-screen" class="hidden">
+
+        <h2>Escolha seu personagem</h2>
+
+        <div class="character-options">
+
+            <button data-character="Ana">
+                Ana
+            </button>
+
+            <button data-character="Arthur">
+                Arthur
+            </button>
+
+        </div>
+
+        <div id="character-preview"></div>
+
+        <button id="start-adventure">
+            Começar aventura
+        </button>
+
+    </section>
+
+
+    <!-- MUNDO DO JOGO -->
+    <section id="world-screen" class="hidden">
+
+        <div id="world">
+
+            <!-- PERFIL -->
+            <div id="profile-hud" class="hud-panel">
+
+                <div id="profile-avatar">
+                    🌸
+                </div>
+
+                <div class="profile-info">
+
+                    <strong id="player-name">
+                        Personagem
+                    </strong>
+
+                    <span>
+                        Nível 1 · Iniciante
+                    </span>
+
+                    <div class="status-bar">
+                        <span>♥</span>
+
+                        <div class="bar">
+                            <div id="happiness-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-bar">
+                        <span>⚡</span>
+
+                        <div class="bar">
+                            <div id="energy-bar"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DINHEIRO -->
+            <div id="money-hud" class="hud-panel">
+
+                <span>🪙</span>
+
+                <strong id="money">
+                    M$ 7.000
+                </strong>
+
+            </div>
+
+
+            <!-- HORÁRIO E CLIMA -->
+            <div id="time-hud" class="hud-panel">
+
+                <strong id="game-date">
+                    Dia 1 · Primavera
+                </strong>
+
+                <div>
+
+                    <span id="weather-icon">
+                        ☀️
+                    </span>
+
+                    <strong id="game-clock">
+                        09:30
+                    </strong>
+
+                    <span id="weather-text">
+                        Ensolarado
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MINIMAPA -->
+            <div id="minimap-hud" class="hud-panel">
+
+                <div id="minimap">
+                    <span>▲</span>
+                </div>
+
+                <button id="open-map">
+                    ＋
+                </button>
+
+            </div>
+
+
+            <!-- MISSÃO -->
+            <div id="quest-hud" class="hud-panel">
+
+                <strong>
+                    ❗ Sua primeira missão!
+                </strong>
+
+                <p>
+                    Conheça a cidade e converse com os NPCs.
+                </p>
+
+            </div>
+
+
+            <!-- MENU INFERIOR -->
+            <div id="bottom-hud">
+
+                <button data-menu="inventory">
+                    <span>🎒</span>
+                    <small>Mochila</small>
+                </button>
+
+                <button data-menu="map">
+                    <span>🗺️</span>
+                    <small>Mapa</small>
+                </button>
+
+                <button data-menu="phone">
+                    <span>📱</span>
+                    <small>Celular</small>
+                </button>
+
+                <button data-menu="settings">
+                    <span>⚙️</span>
+                    <small>Menu</small>
+                </button>
+
+            </div>
+
+
+            <!-- JOGADOR -->
+            <div id="player"></div>
+
+
+            <!-- CONTROLES -->
+            <div id="controls">
+
+                <button data-direction="up">
+                    ↑
+                </button>
+
+                <div>
+
+                    <button data-direction="left">
+                        ←
+                    </button>
+
+                    <button data-direction="down">
+                        ↓
+                    </button>
+
+                    <button data-direction="right">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- SISTEMAS DO JOGO -->
+<script src="characters.js"></script>
+<script src="customization.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
