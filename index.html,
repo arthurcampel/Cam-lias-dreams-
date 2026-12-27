@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camellia Dreams</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="game">
+        <section id="start-screen">
+            <h1>Camellia Dreams</h1>
+            <p>Um mundo novo espera por você.</p>
+
+            <button id="new-game">Novo Jogo</button>
+            <button id="continue-game">Continuar</button>
+        </section>
+
+        <section id="character-screen" class="hidden">
+            <h2>Escolha seu personagem</h2>
+
+            <div class="character-options">
+                <button data-character="Ana">Ana</button>
+                <button data-character="Arthur">Arthur</button>
+            </div>
+
+            <div id="character-preview"></div>
+
+            <button id="start-adventure">Começar aventura</button>
+        </section>
+
+        <section id="world-screen" class="hidden">
+            <header>
+                <span>🌸 Camellia Dreams</span>
+                <span id="player-name"></span>
+                <span id="money">M$ 7.000</span>
+            </header>
+
+            <div id="world">
+                <div id="player"></div>
+            </div>
+
+            <div id="controls">
+                <button data-direction="up">↑</button>
+                <div>
+                    <button data-direction="left">←</button>
+                    <button data-direction="down">↓</button>
+                    <button data-direction="right">→</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
