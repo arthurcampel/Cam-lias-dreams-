@@ -1,0 +1,86 @@
+// ======================================
+// CAMELLIA DREAMS
+// SISTEMA DE PERSONAGENS
+// ======================================
+
+const Characters = {
+
+    current: null,
+
+    available: {
+        Ana: {
+            id: "ana",
+            sprite: "assets/characters/ana.png",
+            animations: {
+                idle: 0,
+                down: [0, 1, 2, 3],
+                left: [4, 5, 6, 7],
+                right: [8, 9, 10, 11],
+                up: [12, 13, 14, 15]
+            }
+        },
+
+        Arthur: {
+            id: "arthur",
+            sprite: "assets/characters/arthur.png",
+            animations: {
+                idle: 0,
+                down: [0, 1, 2, 3],
+                left: [4, 5, 6, 7],
+                right: [8, 9, 10, 11],
+                up: [12, 13, 14, 15]
+            }
+        }
+    },
+
+    select(name) {
+
+        if (!this.available[name]) {
+            console.error("Personagem não encontrado!");
+            return;
+        }
+
+        this.current = this.available[name];
+
+        return this.current;
+    },
+
+    getSprite() {
+
+        if (!this.current) return null;
+
+        return this.current.sprite;
+
+    },
+
+    getAnimation(direction) {
+
+        if (!this.current) return null;
+
+        return this.current.animations[direction];
+
+    }
+
+};
+
+// ======================================
+// CARREGAMENTO DE SPRITES
+// ======================================
+
+function loadCharacterSprite(path) {
+
+    return new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.onload = () => resolve(image);
+
+        image.onerror = () => {
+            reject(new Error("Não foi possível carregar: " + path));
+        };
+
+        image.src = path;
+
+    });
+
+}
