@@ -1,0 +1,149 @@
+// ======================================
+// CAMELLIA DREAMS
+// CRIAÇÃO DE PERSONAGENS
+// ======================================
+
+const Customization = {
+
+    character: {
+        name: "Meu personagem",
+
+        skin: "#F1C7A5",
+        hair: "#30243D",
+        eyes: "#49334D",
+        outfit: "#9274B5",
+
+        hairstyle: "long",
+        accessory: "none"
+    },
+
+    options: {
+
+        skin: [
+            "#F1C7A5",
+            "#DDA982",
+            "#B97953",
+            "#8C583F",
+            "#623D32"
+        ],
+
+        hair: [
+            "#30243D",
+            "#654332",
+            "#A66E45",
+            "#D5B477",
+            "#E8D9D0",
+            "#8B668F",
+            "#292929"
+        ],
+
+        eyes: [
+            "#49334D",
+            "#527B68",
+            "#537B9B",
+            "#80563C"
+        ],
+
+        outfit: [
+            "#9274B5",
+            "#D98DAF",
+            "#7896B8",
+            "#829C7B",
+            "#353535",
+            "#A84C55",
+            "#F0D9B8"
+        ],
+
+        hairstyles: [
+            "short",
+            "long",
+            "curly",
+            "ponytail",
+            "bob",
+            "wavy"
+        ],
+
+        accessories: [
+            "none",
+            "bow",
+            "flower",
+            "hat",
+            "glasses"
+        ]
+
+    },
+
+    change(property, value) {
+
+        if (!(property in this.character)) {
+            return false;
+        }
+
+        this.character[property] = value;
+
+        return true;
+    },
+
+    setName(name) {
+
+        this.character.name = name.trim();
+
+    },
+
+    getCharacter() {
+
+        return { ...this.character };
+
+    },
+
+    reset() {
+
+        this.character = {
+            name: "Meu personagem",
+            skin: "#F1C7A5",
+            hair: "#30243D",
+            eyes: "#49334D",
+            outfit: "#9274B5",
+            hairstyle: "long",
+            accessory: "none"
+        };
+
+    },
+
+    save() {
+
+        localStorage.setItem(
+            "camelliaCharacter",
+            JSON.stringify(this.character)
+        );
+
+    },
+
+    load() {
+
+        const saved = localStorage.getItem(
+            "camelliaCharacter"
+        );
+
+        if (!saved) return false;
+
+        try {
+
+            const data = JSON.parse(saved);
+
+            this.character = {
+                ...this.character,
+                ...data
+            };
+
+            return true;
+
+        } catch {
+
+            return false;
+
+        }
+
+    }
+
+};
